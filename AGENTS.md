@@ -189,3 +189,14 @@ omarchy-refresh-config hypr/hyprland.lua
 ```
 
 This copies `$OMARCHY_PATH/config/hypr/hyprland.lua` to `~/.config/hypr/hyprland.lua`. The argument must be a plain relative path: an absolute path or any `..` segment is rejected before anything is copied. That check is lexical, so a symlink under `~/.config` is still followed and its target rewritten — which is what keeps symlink-managed dotfiles working.
+
+## Pre-PR Advisory Checks
+
+GitHub Actions CI checks were intentionally removed on this repository to cut CI spend.
+Before opening a pull request, agents **must** run:
+
+```bash
+./scripts/pre-pr-check.sh
+```
+
+These checks are **advisory**: fix obvious regressions before opening the PR, and report the summary (including any skipped or failing checks) in the PR body. A Claude Code `PreToolUse` hook in `.claude/settings.json` also runs this script automatically on `gh pr create`.
